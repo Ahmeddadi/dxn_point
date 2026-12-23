@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أسعار منتجات DXN – موريتانيا</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f4;--card:#fff;--ink:#14261c;--mute:#5b6b61;--line:#d8e2db;--accent:#0b6b46;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1511;--card:#17211b;--ink:#e7f0ea;--mute:#9db0a3;--line:#2c3a31;--accent:#5fca94;--on:#08150e}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Noto Naskh Arabic",Tahoma,sans-serif}
+header{background:var(--accent);color:var(--on);padding:18px 14px;text-align:center}
+h1{margin:0;font-size:1.3rem}header p{margin:0;opacity:.85}
+main{max-width:760px;margin:auto;padding:12px}
+nav{display:flex;gap:6px;margin-bottom:10px}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-height:46px}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+nav button{flex:1;font-weight:700}
+nav button[aria-selected=true],.primary{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.bar{position:sticky;top:0;z-index:1;background:var(--bg);padding:6px 0;display:flex;flex-wrap:wrap;gap:8px}
+#q{flex:1 1 100%}#s{flex:1}
+.hint{color:var(--mute);margin:6px 2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;text-align:start;border-bottom:1px solid var(--line)}
+th{color:var(--accent);font-size:.9rem}tr:last-child td{border:0}
+.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+bdi{display:block;text-align:right}small{color:var(--mute);font-size:.8rem}
+.dp{font-weight:700;color:var(--accent)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+form input{width:100%}form .primary{grid-column:1/-1;font-weight:700}
+.choice{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.sum{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.choice li{margin-top:6px}.choice ul{margin:0;padding-inline-start:18px}
+@media(max-width:480px){body{font-size:14px}th,td{padding:8px 4px}small{font-size:.72rem}}
+</style></head><body>
+<header><h1>أسعار منتجات DXN</h1><p>موريتانيا 2026-2027</p></header>
+<main>
+<nav role="tablist"><button role="tab" id="t1" aria-selected="true">المنتجات</button><button role="tab" id="t2" aria-selected="false">حساب نقاط و أسفي</button></nav>
+<section id="v1">
+<div class="bar">
+<input id="q" type="search" placeholder="ابحث باسم المنتج أو الرمز" aria-label="بحث">
+<select id="s" aria-label="الترتيب"><option value="">الترتيب الأصلي</option><option value="c">حسب الرمز</option><option value="n">حسب الاسم</option><option value="pv">حسب نقاط</option><option value="sv">حسب أسفي</option><option value="dp">حسب السعر DP</option></select>
+<button id="o">تصاعدي ↑</button>
+</div>
+<p class="hint" id="count" role="status"></p>
+<div class="box"><table><thead><tr><th>الرمز</th><th>اسم المنتج</th><th class="n">نقاط</th><th class="n">أسفي</th><th class="n">DP (أوقية)</th></tr></thead><tbody id="b"></tbody></table></div>
+</section>
+<section id="v2" hidden>
+<form class="box" id="f">
+<label>نقاط المطلوب<input id="tpv" inputmode="decimal" dir="ltr"></label>
+<label>أسفي المطلوب<input id="tsv" inputmode="decimal" dir="ltr"></label>
+<button class="primary">اعرض الخيارات</button>
+</form>
+<div id="res" aria-live="polite"><p class="hint">أدخل نقاط أو أسفي أو كليهما لعرض المنتجات التي يساوي مجموعها المطلوب.</p></div>
+</section>
+</main>
+<script>
+const P=[{"c":["HF010"],"n":"اندروجي G-30","d":"30 capsules x 350mg","pv":10.5,"sv":195.0,"dp":490.0,"e":"Andro-G 30"},{"c":["HF329"],"n":"Andro-G 90","d":"90 capsules x 350mg","pv":31.0,"sv":541.0,"dp":1360.0,"e":"Andro-G 90"},{"c":["HF004","HF353"],"n":"الريشي GL 30","d":"30 capsules x 450mg","pv":12.5,"sv":229.0,"dp":570.0,"e":"GL 30"},{"c":["HF003","HF352"],"n":"الريشي GL 90","d":"90 capsules x 450mg","pv":36.0,"sv":648.0,"dp":1600.0,"e":"GL 90"},{"c":["HF035"],"n":"الريشي GL 360","d":"360 capsules x 450mg","pv":124.0,"sv":2194.0,"dp":5420.0,"e":"GL 360"},{"c":["HF008"],"n":"مسحوق GL الريشي","d":"30g","pv":19.5,"sv":331.0,"dp":820.0,"e":"GL Powder"},{"c":["HF002","HF350"],"n":"الريشي RG 30","d":"30 capsules x 270mg","pv":12.5,"sv":229.0,"dp":570.0,"e":"RG 30"},{"c":["HF001","HF349"],"n":"الريشي RG 90","d":"90 capsules x 270mg","pv":36.0,"sv":648.0,"dp":1600.0,"e":"RG 90"},{"c":["HF034"],"n":"الريشي RG 360","d":"360 capsules x 270mg","pv":124.0,"sv":2194.0,"dp":5420.0,"e":"RG 360"},{"c":["HF007"],"n":"مسحوق RG الريشي","d":"15g","pv":19.5,"sv":331.0,"dp":820.0,"e":"RG Powder"},{"c":["HF093","HF313"],"n":"الريشي بودر 70 غ","d":"70g","pv":74.0,"sv":1236.0,"dp":3040.0,"e":"Reishilium Powder 70g"},{"c":["HF022"],"n":"لقاح النحل 120 حبة","d":"120 tablets x 300mg","pv":21.0,"sv":357.0,"dp":900.0,"e":"Bee Pollen 120's"},{"c":["HF330"],"n":"Black Cumin Plus 90’s","d":"90 capsules x 350mg","pv":36.0,"sv":751.0,"dp":1760.0,"e":"Black Cumin Plus 90's"},{"c":["HF024"],"n":"الكورديسبس كبسول 60","d":"60 capsules x 450mg","pv":51.0,"sv":838.0,"dp":2160.0,"e":"Cordyceps Capsule 60's"},{"c":["HF067","HF314"],"n":"مسحوق الكورديسيبس","d":"30g","pv":57.0,"sv":946.0,"dp":2440.0,"e":"Cordyceps Powder 30g"},{"c":["HF030","HF331"],"n":"الكورديسبس 120 حبة","d":"120 tablets x 300mg","pv":68.5,"sv":1186.0,"dp":3060.0,"e":"Cordyceps Tablet 120's"},{"c":["HF068"],"n":"مسحوق فطر عرف الأسد","d":"30g","pv":25.0,"sv":438.0,"dp":1130.0,"e":"Lion's Mane Mushroom Powder 30g"},{"c":["HF029","HF328"],"n":"عرف الأسد 120 حبة","d":"120 tablets x 300mg","pv":30.0,"sv":477.0,"dp":1230.0,"e":"Lion's Mane Tablet 120's"},{"c":["HF103"],"n":"المورنزي كبسول 30","d":"30 capsules x 350mg","pv":10.0,"sv":187.0,"dp":470.0,"e":"Mengkudu 350mg Capsule 30's"},{"c":["HF104"],"n":"Mengkudu 350mg Capsule 90’s","d":"90 capsules x 350mg","pv":28.0,"sv":517.0,"dp":1300.0,"e":"Mengkudu 350mg Capsule 90's"},{"c":["HF048","HF315"],"n":"الميكوفيجي","d":"40 sachets x 5g","pv":45.0,"sv":784.0,"dp":1980.0,"e":"MycoVeggie (sachet)"},{"c":["HF332"],"n":"Mycovita","d":"30 sachets x 12g","pv":270.0,"sv":5623.0,"dp":14250.0,"e":"Mycovita"},{"c":["HF083"],"n":"بودرة اللؤلؤ 30غ","d":"30g","pv":24.5,"sv":441.0,"dp":1110.0,"e":"Pearl Powder 30g"},{"c":["HF043","HF348"],"n":"بوتنزي كبسول","d":"30 capsules x 370mg","pv":26.0,"sv":453.0,"dp":1140.0,"e":"Potenzhi 30's"},{"c":["HF333"],"n":"Potenzhi 90’s","d":"90 capsules x 370mg","pv":64.5,"sv":1231.0,"dp":3100.0,"e":"Potenzhi 90's"},{"c":["HF066","HF316"],"n":"الأسبيرولينا بودر 50 غ","d":"50g","pv":33.5,"sv":537.0,"dp":1390.0,"e":"Spirulina Powder 50g"},{"c":["HF031","HF335"],"n":"الأسبيرولينا 120 حبة","d":"120 tablets x 250mg","pv":20.0,"sv":316.0,"dp":820.0,"e":"Spirulina Tablet 120's"},{"c":["HF038","HF336"],"n":"الأسبيرولينا 500 حبة","d":"500 tablets x 250mg","pv":75.0,"sv":1195.0,"dp":3080.0,"e":"Spirulina Tablet 500's"},{"c":["HF334"],"n":"Shiitake Mushroom Powder 30g","d":"30g","pv":27.0,"sv":560.0,"dp":1320.0,"e":"Shiitake Mushroom Powder 30g"},{"c":["FB124","FB403"],"n":"كوكوزي","d":"20 packs x 32g","pv":14.5,"sv":345.0,"dp":900.0,"e":"Cocozhi"},{"c":["FB129","FB497"],"n":"قهوة كورديسبس 3 في 1","d":"20 packs x 21g","pv":12.0,"sv":311.0,"dp":800.0,"e":"Cordyceps Coffee 3 in 1"},{"c":["FB483"],"n":"Cream Coffee","d":"20 sachets x 14g","pv":12.0,"sv":349.0,"dp":880.0,"e":"Cream Coffee"},{"c":["FB122","FB402"],"n":"القهوة السوداء","d":"20 packs x 4.5g","pv":11.0,"sv":253.0,"dp":650.0,"e":"Lingzhi Black Coffee"},{"c":["FB004"],"n":"قهوة لينجزي 2 في 1","d":"20 sachets x 11g","pv":11.0,"sv":253.0,"dp":650.0,"e":"Lingzhi Coffee 2 in 1"},{"c":["FB066","FB400"],"n":"قهوة لينجزي 3 في 1 لايت","d":"20 sachets x 21g","pv":11.0,"sv":261.0,"dp":660.0,"e":"Lingzhi Coffee 3 in 1 Lite"},{"c":["FB511"],"n":"Lingzhi Coffee 3 in 1","d":"20 packs x 21g","pv":11.0,"sv":251.0,"dp":660.0,"e":"Lingzhi Coffee 3 in 1"},{"c":["FB126"],"n":"زي موشا","d":"20 packs x 21g","pv":12.5,"sv":288.0,"dp":740.0,"e":"Zhi Mocha"},{"c":["FB215"],"n":"قهوة عرف الأسد","d":"20 sachets x 21g","pv":13.5,"sv":330.0,"dp":950.0,"e":"Lion's Mane Coffee"},{"c":["FB372"],"n":"مزيج أوتيا كورديسيبس القهوة 3 في 1","d":"20 packs x 21g","pv":13.0,"sv":312.0,"dp":800.0,"e":"Ootea Cordyceps Coffee Mix 3 in 1"},{"c":["FB375"],"n":"دي اكس ان اوتيا لينجزي مزيج القهوة السوداء","d":"20 sachets x 4.5g","pv":10.5,"sv":254.0,"dp":650.0,"e":"Ootea Lingzhi Black Coffee Mix"},{"c":["FB371"],"n":"دي إكس إن أوتيا لينجزي مزيج القهوة 2 في 1","d":"20 sachets x 11g","pv":11.0,"sv":253.0,"dp":650.0,"e":"Ootea Lingzhi Coffee Mix 2 in 1"},{"c":["FB370"],"n":"دي إكس إن أوتيا لينجزي مزيج القهوة 3 في 1 لايت","d":"20 sachets x 21g","pv":10.5,"sv":260.0,"dp":660.0,"e":"Ootea Lingzhi Coffee Mix 3 in 1 Lite"},{"c":["FB369"],"n":"دي إكس إن أوتيا لينجزي مزيج القهوة 3 في 1","d":"20 packs x 21g","pv":10.5,"sv":251.0,"dp":660.0,"e":"Ootea Lingzhi Coffee Mix 3 in 1"},{"c":["FB377"],"n":"دي إكس إن أوتيا يو مزيج القهوة","d":"20 packs x 21g","pv":12.0,"sv":291.0,"dp":750.0,"e":"Ootea Eu Cafe Mix"},{"c":["FB376"],"n":"دي إكس إن أوتيا فيتا كافيه ميكس","d":"20 packs x 21g","pv":14.0,"sv":330.0,"dp":850.0,"e":"Ootea Vita Cafe Mix"},{"c":["FB374"],"n":"دي إكس إن اوتيا القهوة البيضاء مزيج زينو","d":"12 sachets x 28g","pv":10.5,"sv":248.0,"dp":640.0,"e":"Ootea White Coffee Zhino Mix"},{"c":["FB373"],"n":"دي إكس إن أوتيا زي موكا ميكس","d":"20 packs x 21g","pv":12.0,"sv":285.0,"dp":740.0,"e":"Ootea Zhi Mocha Mix"},{"c":["FB229"],"n":"شاي اوشا","d":"12 sachets x 30g","pv":11.5,"sv":323.0,"dp":830.0,"e":"Oocha"},{"c":["FB250"],"n":"شاي عرف الأسد اوشا","d":"12 packs x 30g","pv":10.5,"sv":333.0,"dp":960.0,"e":"Lion's Mane Oocha"},{"c":["FB044"],"n":"نوتريزي","d":"20 sachets x 30g","pv":25.5,"sv":583.0,"dp":1500.0,"e":"Nutrizhi"},{"c":["FB125"],"n":"سبيرولينا سيريال","d":"30 packs x 30g","pv":27.0,"sv":632.0,"dp":1630.0,"e":"Spirulina Cereal"},{"c":["FB155","FB520"],"n":"ليمونزي","d":"20 sachets x 22g","pv":10.0,"sv":220.0,"dp":570.0,"e":"Lemonzhi"},{"c":["FB315"],"n":"مشروب عرف الأسد بالليمون","d":"20 sachets x 22g","pv":14.0,"sv":277.0,"dp":800.0,"e":"Lion's Mane Lemon Matcha"},{"c":["FB089"],"n":"مربي الاناناس","d":"400g","pv":6.0,"sv":125.0,"dp":360.0,"e":"Pineapple Jam"},{"c":["FB142"],"n":"زي منت بلس","d":"1 pack x 25g","pv":3.0,"sv":44.0,"dp":110.0,"e":"Zhi Mint Plus"},{"c":["FB057"],"n":"عصير كيوي","d":"1 Litre","pv":20.0,"sv":411.0,"dp":1060.0,"e":"Kiwi"},{"c":["FB053"],"n":"عصير الكوردي باين","d":"285ml","pv":36.0,"sv":733.0,"dp":1890.0,"e":"Cordypine 285mL"},{"c":["FB007"],"n":"عصير المورنزي","d":"285ml","pv":16.0,"sv":263.0,"dp":680.0,"e":"Morinzhi"},{"c":["FB262"],"n":"عصير المورينزينا","d":"700ml","pv":34.5,"sv":573.0,"dp":1480.0,"e":"Moricinia 700ml"},{"c":["FB027"],"n":"عصير المورينزايم","d":"285ml","pv":16.0,"sv":263.0,"dp":680.0,"e":"Morinzyme"},{"c":["FB285"],"n":"خل نيف-في الصحي","d":"285ml","pv":14.0,"sv":310.0,"dp":800.0,"e":"Neph-V 285mL"},{"c":["FB005"],"n":"عصير روسيل","d":"285ml","pv":10.5,"sv":201.0,"dp":520.0,"e":"Roselle Juice"},{"c":["FB206"],"n":"مشروب إنزيم التفاح","d":"15 packs x 50ml","pv":29.0,"sv":532.0,"dp":1370.0,"e":"Apple Enzyme Drink"},{"c":["FB048"],"n":"شاي جانو","d":"20 sachets x 2g","pv":14.0,"sv":334.0,"dp":860.0,"e":"Reishi Gano Tea"},{"c":["FB307"],"n":"شاي فلورا","d":"60g","pv":16.0,"sv":377.0,"dp":970.0,"e":"Florathemum"},{"c":["FB308"],"n":"شاي دي إكس إن أوزي","d":"100g","pv":15.0,"sv":299.0,"dp":770.0,"e":"Oozhi Tea"},{"c":["FB323"],"n":"كعكة الاناناس","d":"10 packs x 45g","pv":19.0,"sv":407.0,"dp":1110.0,"e":"Lingzhi Pineapple Cake"},{"c":["FB338"],"n":"كعكة سبيريناناس","d":"10 packs x 45g","pv":19.0,"sv":407.0,"dp":1110.0,"e":"Spirunanas"},{"c":["FB356"],"n":"دي اكس ان كعكة الكوكوبين","d":"10 packs x 45g","pv":19.0,"sv":407.0,"dp":1110.0,"e":"Cocoapine Cake"},{"c":["FB355"],"n":"دي إكس إن كعكة القهوة","d":"10 packs x 45g","pv":19.0,"sv":407.0,"dp":1110.0,"e":"Coffeepine Cake"},{"c":["FB260"],"n":"ملح الهيمالايا","d":"650g","pv":5.5,"sv":118.0,"dp":340.0,"e":"Himalayan Salt"},{"c":["FB361"],"n":"كريمة خالية من منتجات الألبان","d":"30 packs x 5g","pv":3.0,"sv":57.0,"dp":180.0,"e":"Non Dairy Creamer"},{"c":["FB360"],"n":"سكر","d":"30 packs x 5g","pv":2.5,"sv":35.0,"dp":110.0,"e":"Sugar"},{"c":["FB336"],"n":"دي إكس إن بهارات متعددة الأغراض","d":"120g","pv":14.5,"sv":276.0,"dp":800.0,"e":"Multipurpose Seasoning"},{"c":["FB328"],"n":"دي إكس إن زهي عسل","d":"460g","pv":22.0,"sv":431.0,"dp":1160.0,"e":"Zhi Honey"},{"c":["FB303"],"n":"زيت جوز الهند","d":"285ml","pv":17.0,"sv":349.0,"dp":1010.0,"e":"VCO-L 285ml"},{"c":["FB337"],"n":"فاكهة الجوجوب","d":"300g","pv":10.0,"sv":180.0,"dp":590.0,"e":"Jujube Fruits"},{"c":["FB345"],"n":"غوجي التوت","d":"350g","pv":24.0,"sv":421.0,"dp":1390.0,"e":"Goji Berries"},{"c":["FB237"],"n":"مربي التفاح المخمر","d":"20 packs x 15g","pv":7.0,"sv":170.0,"dp":490.0,"e":"Apple Fermented Jam"},{"c":["FB318"],"n":"معكرونة الصحية اوشا نودل","d":"4 packs x 75g","pv":5.0,"sv":97.0,"dp":280.0,"e":"Oocha Noodle"},{"c":["FB300"],"n":"معكرونة الصحية سبايرودل","d":"4 packs x 75g","pv":5.0,"sv":97.0,"dp":280.0,"e":"Spirudle"},{"c":["FB357"],"n":"Oocha Noodle (Tom Yam)","d":"4 packs x 85g","pv":6.0,"sv":129.0,"dp":370.0,"e":"Oocha Noodle (Tom Yam Flavour)"},{"c":["FB173"],"n":"دي إكس إن سبيرودل (نكهة توم يام)","d":"4 packs x 85g","pv":6.0,"sv":129.0,"dp":370.0,"e":"Spirudle (Tom Yam Flavour)"},{"c":["FB319"],"n":"دي إكس إن سبيرودل (نكهة الكاري)","d":"4 packs x 114g","pv":6.5,"sv":145.0,"dp":420.0,"e":"Spirudle (Curry Flavour)"},{"c":["FB187"],"n":"كوكوزي (التسعيرة الثانية)","d":"20 sachets x 32g","pv":14.5,"sv":283.0,"dp":740.0,"e":"Cocozhi"},{"c":["FB056"],"n":"Cordyceps Coffee","d":"20 sachets x 21g","pv":12.0,"sv":257.0,"dp":660.0,"e":"Cordyceps Coffee"},{"c":["PC004"],"n":"شامبو جانوزي","d":"250ml","pv":11.5,"sv":189.0,"dp":490.0,"e":"Ganozhi Shampoo"},{"c":["PC005"],"n":"رغوة الجسم","d":"250ml","pv":11.5,"sv":189.0,"dp":490.0,"e":"Ganozhi Body Foam"},{"c":["PC036","PC120"],"n":"صابون جانوزي","d":"1 bar x 80g","pv":3.5,"sv":60.0,"dp":160.0,"e":"Ganozhi Soap"},{"c":["PC073"],"n":"صابون جانوزي ترانس","d":"1 bar x 120g","pv":12.5,"sv":202.0,"dp":540.0,"e":"Ganozhi Trans Soap"},{"c":["PC074"],"n":"صابون اوشا ترانس","d":"1 bar x 120g","pv":12.5,"sv":202.0,"dp":540.0,"e":"Oocha Trans Soap"},{"c":["PC015"],"n":"بودرة تلكوم","d":"250g","pv":9.5,"sv":155.0,"dp":400.0,"e":"Talcum Powder"},{"c":["PC041"],"n":"فرشاة الأسنان (للكبار)","d":"Unité","pv":3.2,"sv":55.0,"dp":150.0,"e":"Toothbrush (For Adults)"},{"c":["PC042"],"n":"فرشاة الأسنان (للصغار)","d":"Unité","pv":3.2,"sv":55.0,"dp":150.0,"e":"Toothbrush (For Children)"},{"c":["PC007"],"n":"زيت جانو","d":"75ml","pv":10.5,"sv":180.0,"dp":450.0,"e":"Gano Massage Oil"},{"c":["PC006"],"n":"معجون الأسنان 150غ","d":"150g","pv":7.0,"sv":138.0,"dp":350.0,"e":"Ganozhi Toothpaste"},{"c":["PC019"],"n":"معجون الأسنان 75غ","d":"75g","pv":4.5,"sv":87.0,"dp":220.0,"e":"Ganozhi Toothpaste 75g"},{"c":["PC020","PC118"],"n":"معجون الأسنان بلس","d":"150g","pv":8.0,"sv":150.0,"dp":380.0,"e":"Ganozhi Plus Toothpaste"},{"c":["PC119"],"n":"Ganozhi Plus Toothpaste (4 x 40g)","d":"4 tubes x 40g","pv":11.0,"sv":313.0,"dp":700.0,"e":"Ganozhi Plus Toothpaste (4x40g)"},{"c":["PC014"],"n":"كريم شاي","d":"30g","pv":7.0,"sv":132.0,"dp":340.0,"e":"Tea Tree Cream"},{"c":["PC045"],"n":"زهي ميكو","d":"30g","pv":7.5,"sv":156.0,"dp":430.0,"e":"Zhimeko"},{"c":["SC020"],"n":"الألوفيرا جل منظف للبشرة","d":"100ml","pv":7.5,"sv":128.0,"dp":360.0,"e":"Aloe. V Cleansing Gel"},{"c":["SC024"],"n":"الألوفيرا لوشن الجسم و اليدين","d":"250ml","pv":7.5,"sv":128.0,"dp":360.0,"e":"Aloe. V Hand & Body Lotion"},{"c":["SC021"],"n":"الألوفيرا تونر مرطب","d":"100ml","pv":7.5,"sv":128.0,"dp":360.0,"e":"Aloe. V Hydrating Toner"},{"c":["SC022"],"n":"الألوفيرا مرطب (نهار)","d":"50ml","pv":15.0,"sv":241.0,"dp":680.0,"e":"Aloe. V Aqua Gel"},{"c":["SC023"],"n":"الألوفيرا كريم ليل","d":"30ml","pv":10.0,"sv":163.0,"dp":460.0,"e":"Aloe. V Nutricare Cream"},{"c":["SC032"],"n":"الألوفيرا مقشر","d":"75g","pv":8.0,"sv":142.0,"dp":400.0,"e":"Aloe. V Facial Scrub"},{"c":["SC033"],"n":"الألوفيرا قناع الترطيب","d":"100g","pv":10.0,"sv":163.0,"dp":460.0,"e":"Aloe. V Hydrating Mask"},{"c":["SC012"],"n":"زيت الأطفال","d":"200ml","pv":7.0,"sv":128.0,"dp":360.0,"e":"Chubby Baby Oil"},{"c":["SC038"],"n":"مقشر البابايا (120 مل)","d":"120ml","pv":10.0,"sv":138.0,"dp":390.0,"e":"Papaya Facial Scrub"},{"c":["SC072"],"n":"مقشر البابايا (120 غ)","d":"120g","pv":10.0,"sv":166.0,"dp":470.0,"e":"Papaya Facial Scrub"},{"c":["HP012"],"n":"منظف الصحون","d":"1 Liter","pv":8.0,"sv":171.0,"dp":470.0,"e":"Dish Cleen"},{"c":["HP016"],"n":"منظف الملابس","d":"1kg","pv":10.0,"sv":203.0,"dp":560.0,"e":"Dyna Cleen"},{"c":["HP009"],"n":"منظف الأرضيات","d":"1 Liter","pv":9.0,"sv":181.0,"dp":500.0,"e":"Pine Cleen"},{"c":["HP010"],"n":"منظف المرافق","d":"500ml","pv":6.5,"sv":131.0,"dp":360.0,"e":"Toilet Bowl Cleaner"},{"c":["AP023","AP012"],"n":"دي اكس ان كيمونو – المقاس S","d":"المقاس S","pv":null,"sv":null,"dp":2300.0,"e":"Kimono (Dark Blue) – المقاس S"},{"c":["AP024","AP013"],"n":"دي اكس ان كيمونو – المقاس M","d":"المقاس M","pv":null,"sv":null,"dp":2300.0,"e":"Kimono (Dark Blue) – المقاس M"},{"c":["AP025","AP014"],"n":"دي اكس ان كيمونو – المقاس L","d":"المقاس L","pv":null,"sv":null,"dp":2300.0,"e":"Kimono (Dark Blue) – المقاس L"},{"c":["AP026","AP015"],"n":"دي اكس ان كيمونو – المقاس XL","d":"المقاس XL","pv":null,"sv":null,"dp":2300.0,"e":"Kimono (Dark Blue) – المقاس XL"},{"c":["AP011"],"n":"دي اكس ان كيمونو – المقاس XS","d":"المقاس XS","pv":null,"sv":null,"dp":2300.0,"e":"Kimono (Dark Blue) – المقاس XS"}];
+const $=id=>document.getElementById(id);
+let dir=1;
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f’']/g,'').toLowerCase();
+const fmt=v=>v===null?'-':v.toLocaleString('en-US',{maximumFractionDigits:2});
+function render(){
+  const words=norm($('q').value).split(/\s+/).filter(Boolean),k=$('s').value;
+  const list=P.filter(p=>{const t=norm(p.c.join(' ')+' '+p.n+' '+p.e+' '+p.d);return words.every(w=>t.includes(w))});
+  if(k)list.sort((x,y)=>{
+    const a=k==='c'?x.c[0]:x[k],c=k==='c'?y.c[0]:y[k];
+    if(a===null||c===null)return (a===null)-(c===null);
+    return dir*(typeof a==='string'?a.localeCompare(c,'en',{numeric:true}):a-c);
+  });
+  else if(dir<0)list.reverse();
+  $('b').innerHTML=list.map(p=>`<tr><td><small>${p.c.join('<br>')}</small></td><td><bdi>${p.n}</bdi><bdi><small>${p.d}</small></bdi></td><td class="n">${fmt(p.pv)}</td><td class="n">${fmt(p.sv)}</td><td class="n dp">${fmt(p.dp)}</td></tr>`).join('');
+  $('count').textContent=list.length?`عدد المنتجات: ${list.length}`:'لا توجد نتائج. جرّب اسماً أو رمزاً آخر.';
+}
+
+function findChoices(products,tp,ts){
+  
+  const T=[tp,ts].map(v=>v===null?null:Math.round(v*100));
+  const main=T[0]!==null?0:1, other=1-main;
+  const L=products.filter(p=>p.pv!==null).map(p=>({p,v:[Math.round(p.pv*100),Math.round(p.sv*100)]}))
+    .sort((a,b)=>b.v[main]-a.v[main]);
+  const found=[],pick=[];
+  let steps=0;
+  function dfs(start,left,a,b){
+    for(let i=start;i<=L.length-left;i++){
+      if(found.length>=50||steps>3e6)return;
+      steps++;
+      const x=L[i].v, s=[a+x[0],b+x[1]];
+      if(left*x[main]<T[main]-[a,b][main])break;      
+      if(s[main]>T[main]||(T[other]!==null&&s[other]>T[other]))continue;
+      pick.push(L[i].p);
+      if(left>1)dfs(i+1,left-1,s[0],s[1]);
+      else if(s[main]===T[main]&&(T[other]===null||s[other]===T[other]))found.push([...pick]);
+      pick.pop();
+    }
+  }
+  for(let n=1;n<=8&&found.length<50;n++){steps=0;dfs(0,n,0,0)}
+  if(found.length)return{exact:true,list:found};
+  
+  const near=[];
+  (function go(start,a,b){
+    for(let i=start;i<L.length;i++){
+      const s=[a+L[i].v[0],b+L[i].v[1]];
+      pick.push(L[i].p);
+      if(T.every((t,k)=>t===null||s[k]>=t)){
+        const gap=T.reduce((g,t,k)=>t===null?g:g+(s[k]-t)/t,0);
+        near.push({gap,c:[...pick]});
+        if(near.length>2000){near.sort((x,y)=>x.gap-y.gap);near.length=20}
+      }else if(pick.length<3)go(i+1,s[0],s[1]);
+      pick.pop();
+    }
+  })(0,0,0);
+  near.sort((x,y)=>x.gap-y.gap);
+  return{exact:false,list:near.slice(0,20).map(n=>n.c)};
+}
+const total=(c,k)=>Math.round(c.reduce((t,p)=>t+p[k]*100,0))/100;
+
+const digits=t=>t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s/g,'').replace(/[,٫]/,'.');
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const res=$('res'),say=m=>res.innerHTML=`<p class="hint">${m}</p>`;
+  const [tp,ts]=['tpv','tsv'].map(id=>{const t=digits($(id).value);return t===''?null:Number(t)});
+  if((tp===null&&ts===null)||[tp,ts].some(v=>v!==null&&!(v>0)))return say('أدخل رقماً موجباً في نقاط أو أسفي أو كليهما.');
+  say('جارٍ البحث…');
+  setTimeout(()=>{
+    const r=findChoices(P,tp,ts);
+    if(!r.list.length)return say('لا يوجد خيار مناسب. جرّب قيمة أصغر.');
+    if(r.exact)r.list.sort((a,b)=>a.length-b.length||total(a,'dp')-total(b,'dp'));
+    say(r.exact?`خيارات مطابقة تماماً: ${r.list.length}${r.list.length>=50?' (القائمة محدودة)':''}`:'لا يوجد مجموع مطابق تماماً. هذه أقرب الخيارات الأعلى:');
+    res.innerHTML+=r.list.map(c=>`<article class="choice"><div class="sum"><span>نقاط ${fmt(total(c,'pv'))}</span><span>أسفي ${fmt(total(c,'sv'))}</span><span class="dp">${fmt(total(c,'dp'))} أوقية</span></div><ul>${c.map(p=>`<li><bdi>${p.n}</bdi><small>${p.c[0]}، نقاط ${fmt(p.pv)}، أسفي ${fmt(p.sv)}</small></li>`).join('')}</ul></article>`).join('');
+  },20);
+};
+function tab(n){for(const i of[1,2]){$('v'+i).hidden=i!==n;$('t'+i).setAttribute('aria-selected',i===n)}}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+$('q').oninput=$('s').onchange=render;
+$('o').onclick=()=>{dir=-dir;$('o').textContent=dir>0?'تصاعدي ↑':'تنازلي ↓';render()};
+render();
+</script></body></html>
